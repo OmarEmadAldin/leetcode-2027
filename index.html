@@ -73,12 +73,12 @@ const P=[],N=["Easy","Medium","Hard"];
 RAW.split("\n").forEach(l=>{const a=l.split("|");[1,2,3].forEach(d=>a[d]&&a[d].split(/,(?! n\))/).forEach(n=>n!=="Employee Free Time II"&&P.push({n,t:a[0],d:d-1})))});
 const D=[];let k=0;for(let x=new Date(Date.UTC(2027,0,1));x.getUTCFullYear()===2027;x.setUTCDate(x.getUTCDate()+1)){const f=x.getUTCDay()===5;D.push({k:x.toISOString().slice(0,10),f,p:f?null:P[k++]||{n:"Redo one problem you marked for review",t:"Revision",d:1,x:1}})}
 const now=new Date(),today=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-let S={},tab="today",sel=Math.max(0,D.findIndex(d=>d.k===today)),month=D[sel].k.slice(5,7),ref=null,chain=Promise.resolve();
+let S={},tab="today",sel=D.findIndex(d=>d.k===today)<0?1:D.findIndex(d=>d.k===today),month=D[sel].k.slice(5,7),ref=null,chain=Promise.resolve();
 const $=q=>document.querySelector(q),say=t=>$("#save").textContent=t;
 const url=p=>p.x?"https://leetcode.com/problemset/":"https://leetcode.com/problems/"+p.n.toLowerCase().replace(/[^a-z0-9 -]/g,"").trim().replace(/[ -]+/g,"-")+"/";
 const link=p=>`<a href="${url(p)}" target="_blank" rel="noopener">${p.n}</a>`;
 const done=d=>!d.f&&S[d.k]&&S[d.k].s>0;
-function put(key,v){v?S[key]=v:delete S[key];if(ref){const c=JSON.parse(JSON.stringify(S));chain=chain.then(()=>ref.set({days:c})).then(()=>say("Progress saved to your account.")).catch(()=>say("Could not save to your account. Copy a backup from Analysis."))}draw()}
+function put(key,v){v?S[key]=v:delete S[key];if(ref){const c=JSON.parse(JSON.stringify(S));chain=chain.then(()=>ref.set({days:c})).then(()=>say(SUPABASE_URL.includes("YOUR-")?"Saved in this browser only.":"Progress saved to your account.")).catch(()=>say("Could not save to your account. Copy a backup from Analysis."))}draw()}
 function bars(rows){return rows.map(([n,a,b])=>`<div class="bar"><div>${n}</div><span><b style="width:${b?a/b*100:0}%"></b></span><small>${a}/${b}</small></div>`).join("")}
 function group(f){const m={};D.forEach(d=>{if(d.f)return;const g=f(d);m[g]=m[g]||[g,0,0];m[g][2]++;if(done(d))m[g][1]++});return Object.values(m)}
 const C=`Arrays & hashing|What does a hash map usually give for lookup?|O(1) on average|O(log n) always|O(n) on average
@@ -132,7 +132,11 @@ draw();
 const SUPABASE_URL="https://YOUR-PROJECT.supabase.co",SUPABASE_KEY="YOUR-PUBLISHABLE-KEY",ADMIN_ID="YOUR-USER-ID";
 const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 async function init(){
-if(!window.supabase||SUPABASE_URL.includes("YOUR-"))return say("Setup needed: add your Supabase URL and key in index.html.");
+if(SUPABASE_URL.includes("YOUR-")){
+try{S=JSON.parse(localStorage.lc27||"{}")}catch(e){}
+ref={set:async({days})=>{localStorage.lc27=JSON.stringify(days)}};
+$("#app").hidden=false;draw();say("Preview mode: no accounts yet. Progress stays in this browser only.");return}
+if(!window.supabase)return say("Could not load the sign-in library. Check your connection and reload.");
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),{data:{session}}=await sb.auth.getSession();
 if(!session){say("Sign in to start. The site owner can see your name, progress and when you last saved.");
 $("#auth").innerHTML="<button id=\"in\">Sign in with GitHub</button>";
