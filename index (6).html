@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LeetCode Year 2027</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<meta name="claude:search" content="A 2027 LeetCode challenge tracker with one interview problem per day and Fridays off for revision. Mark problems solved, note time spent, and see a performance report by topic, difficulty and month. A plain daily planner with a year calendar grid.">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light;--bg:#eef0fb;--card:#fff;--ink:#1b1b2f;--mut:#555877;--line:#c9cde6;--ok:#12805c;--hl:#e0662b;--no:#dde0f2;--blue:#2b3acb;--blue2:#2b3acb;--sun:#ffc933}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#12132a;--card:#1d1f3d;--ink:#eef0ff;--mut:#a9add0;--line:#3a3d68;--ok:#45c996;--hl:#ff9457;--no:#2c2f57;--blue:#2b3acb;--blue2:#9ba6ff;--sun:#ffc933}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:820px;margin:auto;padding:20px 14px}h1{margin:0;font-size:2rem}h2{font-size:1.15rem;margin:24px 0 8px}
+p{margin:4px 0;color:var(--mut)}a{color:inherit}
+button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+button{cursor:pointer}button.on{background:var(--ink);color:var(--bg)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.list>div{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.list a{flex:1}
+small{color:var(--mut)}
+#map{display:grid;grid-template-rows:repeat(7,11px);grid-auto-flow:column;grid-auto-columns:11px;gap:3px;overflow-x:auto;padding-bottom:8px}
+#map i{background:var(--no);border-radius:2px;cursor:pointer}#map i.f{background:transparent;border:1px solid var(--line)}#map i.d{background:var(--ok)}#map i.r{background:var(--hl)}#map i.s{outline:2px solid var(--ink)}
+.bar{display:grid;grid-template-columns:130px 1fr 64px;gap:8px;align-items:center;font-size:13px}.bar span{height:9px;background:var(--no);border-radius:5px;overflow:hidden}.bar b{display:block;height:100%;background:var(--ok)}
+
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+header{background:var(--blue);color:#fff;border-radius:4px 4px 28px 4px;padding:22px 20px;margin-bottom:14px}
+header h1{font-size:clamp(2.2rem,9vw,4rem);line-height:1;letter-spacing:-.03em}header p{color:#fff}
+#tabs button{border:0;border-bottom:4px solid transparent;border-radius:0;background:none}#tabs button.on{color:var(--ink);border-bottom-color:var(--sun)}
+.page{background:var(--card);border:2px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 var(--sun);margin-top:14px;overflow:hidden}
+.rings{height:22px;background:var(--blue) radial-gradient(circle,var(--bg) 6px,transparent 7px) 0 0/40px 22px repeat-x}
+.leaf{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:16px}
+.num{font-size:clamp(3.5rem,18vw,7rem);font-weight:800;line-height:.9;color:var(--blue2);text-align:center}.num small{display:block;font-size:15px}
+.page .box{border:0;margin:0;border-top:2px dashed var(--line);border-radius:0}
+blockquote{margin:0;padding:14px 16px;background:var(--sun);color:#1b1b2f;font-size:1.15rem;font-weight:600}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+</style></head><body><main>
+<header><h1>LeetCode Year 2027</h1><p>Tear off one day at a time. Fridays are yours.</p></header>
+<p id="save">Loading…</p><div id="auth"></div><div id="app" hidden>
+<div class="row" id="tabs"><button data-t="today">Day</button><button data-t="plan">Full plan</button><button data-t="quiz">Monthly quiz</button><button data-t="report">Analysis</button></div>
+<div id="view"></div><div id="admin"></div></div>
+</main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const RAW=`Arrays & hashing|Two Sum,Contains Duplicate,Valid Anagram,Majority Element,Move Zeroes|Group Anagrams,Top K Frequent Elements,Product of Array Except Self,Valid Sudoku,Longest Consecutive Sequence,Subarray Sum Equals K,Rotate Array,Sort Colors,Next Permutation,Insert Delete GetRandom O(1)|First Missing Positive
+Two pointers|Valid Palindrome,Merge Sorted Array,Remove Duplicates from Sorted Array,Squares of a Sorted Array,Is Subsequence|Two Sum II - Input Array Is Sorted,3Sum,Container With Most Water,3Sum Closest,4Sum,Boats to Save People|Trapping Rain Water
+Sliding window|Best Time to Buy and Sell Stock,Contains Duplicate II|Longest Substring Without Repeating Characters,Longest Repeating Character Replacement,Permutation in String,Minimum Size Subarray Sum,Fruit Into Baskets,Max Consecutive Ones III,Find All Anagrams in a String|Minimum Window Substring,Sliding Window Maximum
+Strings & math|Roman to Integer,Longest Common Prefix,Palindrome Number,Plus One,Sqrt(x),Happy Number,Add Binary|String to Integer (atoi),Pow(x, n),Rotate Image,Spiral Matrix,Set Matrix Zeroes,Multiply Strings,Count Primes,Zigzag Conversion|Text Justification,Basic Calculator
+Stack|Valid Parentheses,Implement Queue using Stacks,Next Greater Element I|Min Stack,Evaluate Reverse Polish Notation,Generate Parentheses,Daily Temperatures,Car Fleet,Asteroid Collision,Decode String,Simplify Path,Online Stock Span|Largest Rectangle in Histogram,Longest Valid Parentheses
+Binary search|Binary Search,Search Insert Position,First Bad Version|Search a 2D Matrix,Koko Eating Bananas,Find Minimum in Rotated Sorted Array,Search in Rotated Sorted Array,Time Based Key-Value Store,Find Peak Element,Find First and Last Position of Element in Sorted Array,Capacity To Ship Packages Within D Days|Median of Two Sorted Arrays,Split Array Largest Sum
+Linked list|Reverse Linked List,Merge Two Sorted Lists,Linked List Cycle,Middle of the Linked List,Palindrome Linked List,Intersection of Two Linked Lists|Reorder List,Remove Nth Node From End of List,Copy List with Random Pointer,Add Two Numbers,Find the Duplicate Number,LRU Cache,Swap Nodes in Pairs,Sort List,Odd Even Linked List|Merge k Sorted Lists,Reverse Nodes in k-Group
+Trees|Invert Binary Tree,Maximum Depth of Binary Tree,Diameter of Binary Tree,Balanced Binary Tree,Same Tree,Subtree of Another Tree,Symmetric Tree,Binary Tree Inorder Traversal|Lowest Common Ancestor of a Binary Search Tree,Binary Tree Level Order Traversal,Binary Tree Right Side View,Count Good Nodes in Binary Tree,Validate Binary Search Tree,Kth Smallest Element in a BST,Construct Binary Tree from Preorder and Inorder Traversal,Lowest Common Ancestor of a Binary Tree,Path Sum II,Delete Node in a BST,Binary Search Tree Iterator|Binary Tree Maximum Path Sum,Serialize and Deserialize Binary Tree
+Heap|Kth Largest Element in a Stream,Last Stone Weight|K Closest Points to Origin,Kth Largest Element in an Array,Task Scheduler,Design Twitter,Reorganize String,Find K Pairs with Smallest Sums|Find Median from Data Stream,IPO
+Tries||Implement Trie (Prefix Tree),Design Add and Search Words Data Structure,Replace Words,Search Suggestions System|Word Search II
+Backtracking|Binary Watch|Subsets,Combination Sum,Permutations,Subsets II,Combination Sum II,Word Search,Palindrome Partitioning,Letter Combinations of a Phone Number,Permutations II,Restore IP Addresses|N-Queens,Sudoku Solver
+Graphs|Flood Fill,Find the Town Judge,Find if Path Exists in Graph|Number of Islands,Clone Graph,Max Area of Island,Pacific Atlantic Water Flow,Surrounded Regions,Rotting Oranges,Course Schedule,Course Schedule II,Redundant Connection,Number of Provinces,01 Matrix,Keys and Rooms,Is Graph Bipartite?|Word Ladder
+Advanced graphs||Network Delay Time,Min Cost to Connect All Points,Cheapest Flights Within K Stops,Path With Minimum Effort,Accounts Merge,Evaluate Division,Find Eventual Safe States|Reconstruct Itinerary,Swim in Rising Water,Critical Connections in a Network
+1-D dynamic programming|Climbing Stairs,Min Cost Climbing Stairs,Pascal's Triangle|House Robber,House Robber II,Longest Palindromic Substring,Palindromic Substrings,Decode Ways,Coin Change,Maximum Product Subarray,Word Break,Longest Increasing Subsequence,Partition Equal Subset Sum,Combination Sum IV,Perfect Squares|Russian Doll Envelopes
+2-D dynamic programming||Unique Paths,Longest Common Subsequence,Best Time to Buy and Sell Stock with Cooldown,Coin Change II,Target Sum,Interleaving String,Edit Distance,Minimum Path Sum,Maximal Square,Triangle|Longest Increasing Path in a Matrix,Distinct Subsequences,Burst Balloons,Regular Expression Matching
+Greedy||Maximum Subarray,Jump Game,Jump Game II,Gas Station,Hand of Straights,Merge Triplets to Form Target Triplet,Partition Labels,Valid Parenthesis String|Candy
+Intervals|Summary Ranges|Insert Interval,Merge Intervals,Non-overlapping Intervals,Minimum Number of Arrows to Burst Balloons,Interval List Intersections,My Calendar I|Minimum Interval to Include Each Query,Employee Free Time II
+Bit manipulation|Single Number,Number of 1 Bits,Counting Bits,Reverse Bits,Missing Number,Power of Two|Sum of Two Integers,Reverse Integer,Single Number II,Bitwise AND of Numbers Range|
+Design & concurrency|Design HashMap,Design HashSet,Print in Order|Design Circular Queue,Design Browser History,Print FooBar Alternately,The Dining Philosophers,Snapshot Array|LFU Cache,All O\`one Data Structure
+SQL|Combine Two Tables,Employees Earning More Than Their Managers,Duplicate Emails,Customers Who Never Order,Rising Temperature|Second Highest Salary,Nth Highest Salary,Rank Scores,Consecutive Numbers,Department Highest Salary|Department Top Three Salaries
+Arrays & hashing|Intersection of Two Arrays,Isomorphic Strings,Word Pattern,Find All Numbers Disappeared in an Array|4Sum II,Range Sum Query 2D - Immutable,Continuous Subarray Sum,Majority Element II|
+Two pointers|Reverse String,Backspace String Compare|Partition List,Rotate List|
+Stack|Make The String Great,Baseball Game|Remove K Digits,Remove All Adjacent Duplicates in String II,132 Pattern,Sum of Subarray Minimums|Maximal Rectangle,Basic Calculator III
+Binary search|Guess Number Higher or Lower,Valid Perfect Square|Single Element in a Sorted Array,Minimize Maximum of Array,Magnetic Force Between Two Balls|
+Linked list|Remove Linked List Elements,Remove Duplicates from Sorted List|Reverse Linked List II,Linked List Cycle II|
+Trees|Path Sum,Minimum Depth of Binary Tree,Merge Two Binary Trees,Convert Sorted Array to Binary Search Tree|Binary Tree Zigzag Level Order Traversal,House Robber III,All Nodes Distance K in Binary Tree,Flatten Binary Tree to Linked List|Vertical Order Traversal of a Binary Tree
+Heap||Ugly Number II,Kth Smallest Element in a Sorted Matrix,Single-Threaded CPU|Smallest Range Covering Elements from K Lists
+Graphs|Island Perimeter|Shortest Path in Binary Matrix,Open the Lock,Number of Enclaves,All Paths From Source to Target,Minimum Height Trees,Possible Bipartition|Shortest Path in a Grid with Obstacles Elimination,Bus Routes
+1-D dynamic programming|N-th Tribonacci Number|Delete and Earn,Number of Longest Increasing Subsequence|
+Greedy|Assign Cookies,Lemonade Change|Queue Reconstruction by Height,Two City Scheduling|
+Sliding window||Frequency of the Most Frequent Element,Subarray Product Less Than K|Subarrays with K Different Integers`;
+const QUOTES=["Small steps still climb the mountain.","A wrong answer is a clue.","Understand it first, then make it fast.","Today’s struggle is tomorrow’s warm-up.","Show up, even for ten minutes.","Draw it before you code it.","Stuck means you are at the edge of learning.","Read the constraints. They are hints.","One problem is enough for today.","Consistency beats a single heroic night.","Test the empty case. Then be proud.","You once found loops hard.","Slow and clear beats fast and lost.","Every bug teaches something.","Explain it simply and you own it.","Missed a day? Begin again today.","Write the brute force, then improve it.","Patience is an algorithm too.","Your future interview self says thanks.","Finish this one. Just this one.","Hard problems are small ones stacked together.","Review turns effort into memory.","Progress counts even when it is quiet."];
+const REST=["Rest is part of the plan.","Revisit one idea and let it settle.","Look how far this week took you."];
+const P=[],N=["Easy","Medium","Hard"];
+RAW.split("\n").forEach(l=>{const a=l.split("|");[1,2,3].forEach(d=>a[d]&&a[d].split(/,(?! n\))/).forEach(n=>n!=="Employee Free Time II"&&P.push({n,t:a[0],d:d-1})))});
+const D=[];let k=0;for(let x=new Date(Date.UTC(2027,0,1));x.getUTCFullYear()===2027;x.setUTCDate(x.getUTCDate()+1)){const f=x.getUTCDay()===5;D.push({k:x.toISOString().slice(0,10),f,p:f?null:P[k++]||{n:"Redo one problem you marked for review",t:"Revision",d:1,x:1}})}
+const now=new Date(),today=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+let S={},tab="today",sel=Math.max(0,D.findIndex(d=>d.k===today)),month=D[sel].k.slice(5,7),ref=null,chain=Promise.resolve();
+const $=q=>document.querySelector(q),say=t=>$("#save").textContent=t;
+const url=p=>p.x?"https://leetcode.com/problemset/":"https://leetcode.com/problems/"+p.n.toLowerCase().replace(/[^a-z0-9 -]/g,"").trim().replace(/[ -]+/g,"-")+"/";
+const link=p=>`<a href="${url(p)}" target="_blank" rel="noopener">${p.n}</a>`;
+const done=d=>!d.f&&S[d.k]&&S[d.k].s>0;
+function put(key,v){v?S[key]=v:delete S[key];if(ref){const c=JSON.parse(JSON.stringify(S));chain=chain.then(()=>ref.set({days:c})).then(()=>say("Progress saved to your account.")).catch(()=>say("Could not save to your account. Copy a backup from Analysis."))}draw()}
+function bars(rows){return rows.map(([n,a,b])=>`<div class="bar"><div>${n}</div><span><b style="width:${b?a/b*100:0}%"></b></span><small>${a}/${b}</small></div>`).join("")}
+function group(f){const m={};D.forEach(d=>{if(d.f)return;const g=f(d);m[g]=m[g]||[g,0,0];m[g][2]++;if(done(d))m[g][1]++});return Object.values(m)}
+const C=`Arrays & hashing|What does a hash map usually give for lookup?|O(1) on average|O(log n) always|O(n) on average
+Two pointers|When do inward-moving pointers find a pair sum?|The array is sorted|The array has duplicates|The array is short
+Sliding window|What fits a sliding window best?|Contiguous subarrays or substrings|Any subsequence|Tree paths
+Strings & math|How fast is exponentiation by squaring?|O(log n)|O(n)|O(n²)
+Stack|Which order does a stack follow?|Last in, first out|First in, first out|Smallest first
+Binary search|What does binary search need?|A monotonic condition|A linked list|Unique values
+Linked list|How do fast and slow pointers reveal a cycle?|They eventually meet|The fast one reaches null|The slow one stops
+Trees|Which traversal of a BST gives sorted order?|Inorder|Preorder|Postorder
+Heap|What does inserting into a binary heap cost?|O(log n)|O(1) worst case|O(n log n)
+Tries|Looking up a word of length L in a trie costs?|O(L)|O(number of words)|O(L²)
+Backtracking|What happens after exploring a choice?|Undo it and try the next|Keep it permanently|Restart from scratch
+Graphs|Which finds shortest paths in an unweighted graph?|Breadth-first search|Depth-first search|Topological sort
+Advanced graphs|Plain Dijkstra requires which edge weights?|Non-negative|Negative only|All equal
+1-D dynamic programming|What makes dynamic programming useful?|Overlapping subproblems|Sorted input|No repeated work
+2-D dynamic programming|Time to fill an m by n table with O(1) cells?|O(mn)|O(m+n)|O(2ⁿ)
+Greedy|A greedy algorithm does what at each step?|Takes the best local choice|Tries every choice|Picks at random
+Intervals|What is the usual first step for merging intervals?|Sort by start|Reverse the list|Build a trie
+Bit manipulation|What is x XOR x?|0|x|1
+Design & concurrency|Which pair gives an O(1) LRU cache?|Hash map and doubly linked list|Array and stack|Heap and queue
+SQL|Which clause filters grouped results?|HAVING|WHERE|ORDER BY`.split("\n").map(l=>l.split("|"));
+const M="January February March April May June July August September October November December".split(" ");
+let Q=null;const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const solved=m=>D.filter(d=>d.k.slice(5,7)===m&&done(d)&&!d.p.x).map(d=>d.p);
+function start(m){const ps=mix(solved(m)),topics=[...new Set(ps.map(p=>p.t))];
+const a=topics.slice(0,5).map(t=>{const c=C.find(r=>r[0]===t);return{q:`${t}: ${c[1]}`,a:c[2],o:mix(c.slice(2))}});
+const b=ps.slice(0,10-a.length).map(p=>({q:`Which topic did “${p.n}” belong to?`,a:p.t,o:mix([p.t,...mix(C.map(r=>r[0]).filter(t=>t!==p.t)).slice(0,2)])}));
+Q={m,list:mix([...a,...b]),pick:{}}}
+function quiz(){if(!Q)return"<p>Each quiz unlocks when its month ends and uses only the problems you solved.</p><div class=\"list\">"+M.map((n,i)=>{const m=String(i+1).padStart(2,"0"),open=today.slice(0,7)>"2027-"+m,c=solved(m).length,best=S["quiz-"+m];return`<div><a>${n}</a><small>${best?`Best ${best.got}/${best.of}`:""}</small>${open&&c?`<button data-q="${m}">Take quiz</button>`:`<small>${open?"Nothing solved":"Locked"}</small>`}</div>`}).join("")+"</div>";
+const n=Object.keys(Q.pick).length,got=Q.list.filter((x,i)=>x.o[Q.pick[i]]===x.a).length;
+return`<h2>${M[Q.m-1]} quiz</h2>`+Q.list.map((x,i)=>`<div class="box"><b>${x.q}</b><div class="row" style="margin-top:8px">${x.o.map((o,j)=>`<button data-o="${i}:${j}" class="${Q.pick[i]===j?"on":""}">${o}</button>`).join("")}</div>${i in Q.pick?`<p>${x.o[Q.pick[i]]===x.a?"Correct":"Not quite. Answer: "+x.a}</p>`:""}</div>`).join("")+(n===Q.list.length?`<h2>Score: ${got} of ${n}</h2>`:"")+'<p><button data-q="">Back to all months</button></p>'}
+function draw(){document.querySelectorAll("#tabs button").forEach(b=>b.className=b.dataset.t===tab?"on":"");let h="";
+if(tab==="quiz")h=quiz();else if(tab==="today"){const d=D[sel],s=S[d.k]||{};
+const dt=new Date(d.k+"T00:00Z"),f=o=>dt.toLocaleDateString("en",{...o,timeZone:"UTC"});
+h=`<div class="page"><div class="rings"></div><div class="leaf"><div class="num">${+d.k.slice(8)}<small>${f({month:"long"})}</small></div><div><b>${f({weekday:"long"})}</b><p>Day ${sel+1} of ${D.length}</p><div class="row"><button id="prev">Previous</button><button id="next">Next</button></div></div></div><blockquote>${d.f?REST[sel%REST.length]:QUOTES[sel%QUOTES.length]}</blockquote><div class="box">`;
+if(d.f)h+=`<h2>Friday: revise or rest</h2><p>Redo anything marked for review, or take the day off.</p>`+(D.filter(x=>S[x.k]&&S[x.k].s===2).slice(0,6).map(x=>`<div>${link(x.p)}</div>`).join("")||"<p>Nothing is marked for review.</p>");
+else h+=`<h2>${link(d.p)}</h2><p>${d.p.t}, ${N[d.p.d]}</p><div class="row"><button data-s="1" class="${s.s===1?"on":""}">Solved</button><button data-s="2" class="${s.s===2?"on":""}">Solved, review later</button><button data-s="0">Clear</button><label>Minutes <input id="min" type="number" min="0" style="width:80px" value="${+s.m||""}"></label></div>`;
+h+=`</div></div><h2>Your year</h2><div id="map">${'<i class="f" style="visibility:hidden"></i>'.repeat(5)}${D.map((d,i)=>`<i data-i="${i}" title="${d.k}" class="${d.f?"f":done(d)?(S[d.k].s===2?"r":"d"):""} ${i===sel?"s":""}"></i>`).join("")}</div><p>Green is solved, orange needs review, outlined squares are Fridays.</p>`}
+else if(tab==="plan"){h=`<p><select id="mo">${"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ").map((m,i)=>{const v=String(i+1).padStart(2,"0");return`<option value="${v}" ${v===month?"selected":""}>${m} 2027</option>`}).join("")}</select></p><div class="list">`+D.map((d,i)=>d.k.slice(5,7)!==month?"":`<div><button data-i="${i}">${d.k.slice(8)}</button>${d.f?"<a>Revision or rest</a>":link(d.p)+`<small>${done(d)?"✓ ":""}${N[d.p.d]}</small>`}</div>`).join("")+"</div>"}
+else{const all=D.filter(d=>!d.f),ok=all.filter(done),mins=ok.reduce((a,d)=>a+(+S[d.k].m||0),0),due=all.filter(d=>d.k<=today),hit=due.filter(done).length;
+let best=0,run=0;all.forEach(d=>{run=done(d)?run+1:0;best=Math.max(best,run)});
+const T=group(d=>d.p.t),tried=T.filter(r=>r[1]).sort((a,b)=>b[1]/b[2]-a[1]/a[2]);
+h=`<div class="box"><h2 style="margin-top:0">${ok.length} of ${all.length} problem days completed (${Math.round(ok.length/all.length*100)}%)</h2><p>Longest streak: ${best} problem days (Fridays don't break it). Time logged: ${(mins/60).toFixed(1)} hours. Marked for review: ${ok.filter(d=>S[d.k].s===2).length}.</p><p>${due.length?`On schedule so far: ${hit} of ${due.length}.`:"The challenge starts in January 2027."}</p><p>${tried.length?`Most covered topic: ${tried[0][0]}. Needs the most work: ${[...T].sort((a,b)=>a[1]/a[2]-b[1]/b[2])[0][0]}.`:"Solve your first problem to see strengths and gaps."}</p></div><h2>By difficulty</h2>${bars(group(d=>N[d.p.d]))}<h2>By topic</h2>${bars(T)}<h2>By month</h2>${bars(group(d=>d.k.slice(0,7)))}<h2>Backup</h2><p>Copy this text to keep a backup, or paste one and restore.</p><textarea id="bk" style="width:100%;height:70px">${JSON.stringify(S).replace(/</g,"&lt;")}</textarea><button id="load">Restore backup</button>`}
+$("#view").innerHTML=h}
+document.onclick=e=>{const t=e.target,a=t.dataset;if(a.t)tab=a.t;else if(a.i){sel=+a.i;tab="today"}else if(t.id==="prev")sel=Math.max(0,sel-1);else if(t.id==="next")sel=Math.min(D.length-1,sel+1);else if(a.q!==undefined){a.q?start(a.q):Q=null}else if(a.o){const[i,j]=a.o.split(":").map(Number);if(i in Q.pick)return;Q.pick[i]=j;
+if(Object.keys(Q.pick).length===Q.list.length){const got=Q.list.filter((x,n)=>x.o[Q.pick[n]]===x.a).length,key="quiz-"+Q.m;if(!S[key]||got/Q.list.length>S[key].got/S[key].of)return put(key,{got,of:Q.list.length})}}else if(a.s){const key=D[sel].k;return put(key,+a.s?{s:+a.s,m:+$("#min").value||0}:null)}else if(t.id==="load"){try{S=JSON.parse($("#bk").value);const key=Object.keys(S)[0]||"x";return put(key,S[key])}catch(x){return say("That backup text is not valid.")}}else return;draw()};
+document.onchange=e=>{if(e.target.id==="mo"){month=e.target.value;draw()}if(e.target.id==="min"){const key=D[sel].k;if(S[key])put(key,{s:S[key].s,m:+e.target.value||0})}};
+draw();
+// Fill in these three values (see the setup steps).
+const SUPABASE_URL="https://YOUR-PROJECT.supabase.co",SUPABASE_KEY="YOUR-PUBLISHABLE-KEY",ADMIN_ID="YOUR-USER-ID";
+const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+async function init(){
+if(!window.supabase||SUPABASE_URL.includes("YOUR-"))return say("Setup needed: add your Supabase URL and key in index.html.");
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),{data:{session}}=await sb.auth.getSession();
+if(!session){say("Sign in to start. The site owner can see your name, progress and when you last saved.");
+$("#auth").innerHTML="<button id=\"in\">Sign in with GitHub</button>";
+$("#in").onclick=()=>sb.auth.signInWithOAuth({provider:"github",options:{redirectTo:location.origin+location.pathname}});return}
+const u=session.user,name=u.user_metadata.user_name||u.email||"User";
+$("#auth").innerHTML=`<div class="row"><span>${esc(name)}</span><button id="out">Sign out</button></div>`;
+$("#out").onclick=async()=>{await sb.auth.signOut();location.reload()};
+const{data,error}=await sb.from("progress").select("days").eq("user_id",u.id).maybeSingle();
+if(error)return say("Could not load your progress. Reload the page to try again.");
+S=data?data.days:{};
+ref={set:async({days})=>{const{error}=await sb.from("progress").upsert({user_id:u.id,name,days,updated_at:new Date().toISOString()});if(error)throw error}};
+if(!data)await ref.set({days:S});
+$("#app").hidden=false;say("Progress saved to your account.");draw();
+if(u.id===ADMIN_ID){const r=await sb.from("progress").select("name,days,updated_at").order("updated_at",{ascending:false});
+if(!r.error)$("#admin").innerHTML=`<h2>Users (${r.data.length})</h2><div class="list">`+r.data.map(x=>`<div><a>${esc(x.name)}</a><small>${Object.entries(x.days).filter(([k,v])=>k.startsWith("2027")&&v.s>0).length} solved, last saved ${esc(x.updated_at.slice(0,10))}</small></div>`).join("")+"</div>"}}
+init().catch(()=>say("Something went wrong. Reload the page to try again."));
+</script></body></html>
