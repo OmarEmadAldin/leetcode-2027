@@ -29,6 +29,18 @@ header h1{font-size:clamp(2.2rem,9vw,4rem);line-height:1;letter-spacing:-.03em}h
 .page .box{border:0;margin:0;border-top:2px dashed var(--line);border-radius:0}
 blockquote{margin:0;padding:14px 16px;background:var(--sun);color:#1b1b2f;font-size:1.15rem;font-weight:600}
 button:focus-visible,a:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px;align-items:center;padding:28px 4px}
+.cal{position:relative;max-width:300px;width:100%;margin:auto;transform:rotate(-3deg);animation:drop .7s ease-out}
+.cal::before,.cal::after{content:"";position:absolute;inset:0;border:2px solid var(--ink);border-radius:6px;background:var(--sun);transform:rotate(7deg)}
+.cal::after{background:var(--blue);transform:rotate(3.5deg)}
+.cal .page{position:relative;z-index:1;margin:0;box-shadow:none;text-align:center}
+.cal .num{padding:22px 0;font-size:8rem}.cal blockquote{border-top:2px dashed var(--ink)}
+.hero h2{font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.1;margin:0 0 12px}
+.hero ul{padding-left:20px}.hero li{margin:6px 0}.hero li::marker{color:var(--sun)}
+#in{font-size:1.1rem;font-weight:700;padding:13px 24px;margin-top:8px;background:var(--sun);color:#1b1b2f;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--blue)}
+#in:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--blue)}
+@keyframes drop{from{opacity:0;transform:translateY(-24px) rotate(-9deg)}}
+@media(prefers-reduced-motion:reduce){.cal{animation:none}}
 </style></head><body><main>
 <header><h1>LeetCode Year 2027</h1><p>Tear off one day at a time. Fridays are yours.</p></header>
 <p id="save">Loading…</p><div id="auth"></div><div id="app" hidden>
@@ -129,7 +141,7 @@ if(Object.keys(Q.pick).length===Q.list.length){const got=Q.list.filter((x,n)=>x.
 document.onchange=e=>{if(e.target.id==="mo"){month=e.target.value;draw()}if(e.target.id==="min"){const key=D[sel].k;if(S[key])put(key,{s:S[key].s,m:+e.target.value||0})}};
 draw();
 // Fill in these three values (see the setup steps).
-const SUPABASE_URL="https://YOUR-PROJECT.supabase.co",SUPABASE_KEY="YOUR-PUBLISHABLE-KEY",ADMIN_ID="YOUR-USER-ID";
+const SUPABASE_URL="https://xntbuopmuvycvvbtvlyc.supabase.co",SUPABASE_KEY="sb_publishable_um0FDo6CfPEQinF2uQnj3w_DT1N4hrQ",ADMIN_ID="YOUR-USER-ID";
 const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 async function init(){
 if(SUPABASE_URL.includes("YOUR-")){
@@ -138,8 +150,10 @@ ref={set:async({days})=>{localStorage.lc27=JSON.stringify(days)}};
 $("#app").hidden=false;draw();say("Preview mode: no accounts yet. Progress stays in this browser only.");return}
 if(!window.supabase)return say("Could not load the sign-in library. Check your connection and reload.");
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),{data:{session}}=await sb.auth.getSession();
-if(!session){say("Sign in to start. The site owner can see your name, progress and when you last saved.");
-$("#auth").innerHTML="<button id=\"in\">Sign in with GitHub</button>";
+if(!session){say("");
+$("#auth").innerHTML=`<section class="hero"><div class="cal" aria-hidden="true"><div class="page"><div class="rings"></div><div class="num">1<small>January 2027</small></div><blockquote>Your first page is waiting.</blockquote></div></div>
+<div><h2>One problem a day, all year.</h2><ul><li>A planned interview problem for each challenge day</li><li>Fridays off to rest or revise</li><li>Monthly quizzes and a report on your progress</li></ul>
+<button id="in">Sign in with GitHub</button><p><small>The site owner can see your name, progress and when you last saved.</small></p></div></section>`;
 $("#in").onclick=()=>sb.auth.signInWithOAuth({provider:"github",options:{redirectTo:location.origin+location.pathname}});return}
 const u=session.user,name=u.user_metadata.user_name||u.email||"User";
 $("#auth").innerHTML=`<div class="row"><span>${esc(name)}</span><button id="out">Sign out</button></div>`;
