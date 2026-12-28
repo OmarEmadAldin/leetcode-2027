@@ -46,6 +46,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--blue2);outline-offs
 #in:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--blue)}
 @keyframes drop{from{opacity:0;transform:translateY(-24px) rotate(-9deg)}}
 @media(prefers-reduced-motion:reduce){.cal{animation:none}}
+#guest{display:flex;align-items:stretch;margin-top:8px;padding:0;text-align:left;background:var(--blue);color:#fff;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--sun);transform:rotate(-1.5deg);transition:transform .15s;position:relative}
+#guest::before,#guest::after{content:"";position:absolute;left:43px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}#guest::before{top:-10px}#guest::after{bottom:-10px}
+#guest>span{display:flex;flex-direction:column;justify-content:center;padding:8px 18px}
+#guest .stub{width:52px;padding:0;align-items:center;border-right:2px dashed #fff;font-size:1.8rem;font-weight:800;color:var(--sun)}
+#guest b{font-size:1.1rem}#guest small{color:#fff}
+#guest:hover{transform:rotate(1deg)}#guest:focus-visible{outline-offset:-6px;outline-color:var(--sun)}
+.hero .row{gap:18px}
+@media(prefers-reduced-motion:reduce){#guest{transition:none}}
 </style></head><body><main>
 <header><h1>LeetCode Year 2027</h1><p>Tear off one day at a time. Fridays are yours.</p></header>
 <p id="save">Loading…</p><div id="auth"></div><div id="app" hidden>
@@ -56,7 +64,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--blue2);outline-offs
 const RAW=`Arrays & hashing|Two Sum,Contains Duplicate,Valid Anagram,Majority Element,Move Zeroes,Running Sum of 1d Array,Find Pivot Index,Ransom Note,First Unique Character in a String,Find the Difference,Can Place Flowers,Richest Customer Wealth,Number of Good Pairs,Jewels and Stones,Concatenation of Array,Max Consecutive Ones|Group Anagrams,Top K Frequent Elements,Product of Array Except Self,Valid Sudoku,Longest Consecutive Sequence,Subarray Sum Equals K,Rotate Array|First Missing Positive
 Two pointers|Valid Palindrome,Merge Sorted Array,Remove Duplicates from Sorted Array,Squares of a Sorted Array,Is Subsequence,Reverse Vowels of a String,Reverse Words in a String III,Valid Palindrome II,Merge Strings Alternately,DI String Match|Two Sum II - Input Array Is Sorted,3Sum,Container With Most Water,3Sum Closest,4Sum,Boats to Save People|Trapping Rain Water
 Sliding window|Best Time to Buy and Sell Stock,Contains Duplicate II,Maximum Average Subarray I,Longest Harmonious Subsequence|Longest Substring Without Repeating Characters,Longest Repeating Character Replacement,Permutation in String,Minimum Size Subarray Sum,Fruit Into Baskets,Max Consecutive Ones III,Find All Anagrams in a String|Minimum Window Substring,Sliding Window Maximum
-Strings & math|Roman to Integer,Longest Common Prefix,Palindrome Number,Plus One,Sqrt(x),Happy Number,Add Binary,Length of Last Word,Excel Sheet Column Number,Add Digits,Ugly Number,Power of Three,Fizz Buzz,Robot Return to Origin,Add Strings,To Lower Case|String to Integer (atoi),Pow(x, n),Rotate Image,Spiral Matrix,Set Matrix Zeroes,Multiply Strings,Count Primes|Basic Calculator
+Strings & math|Roman to Integer,Longest Common Prefix,Palindrome Number,Plus One,Sqrt(x),Happy Number,Add Binary,Length of Last Word,Excel Sheet Column Number,Add Digits,Ugly Number,Power of Three,Fizz Buzz,Robot Return to Origin,Add Strings,To Lower Case,Number of Segments in a String,License Key Formatting,Detect Capital,Base 7,Perfect Number|String to Integer (atoi),Pow(x, n),Rotate Image,Spiral Matrix,Set Matrix Zeroes,Multiply Strings,Count Primes|Basic Calculator
 Stack|Valid Parentheses,Implement Queue using Stacks,Next Greater Element I,Baseball Game,Make The String Great,Crawler Log Folder,Maximum Nesting Depth of the Parentheses|Min Stack,Evaluate Reverse Polish Notation,Generate Parentheses,Daily Temperatures,Car Fleet,Asteroid Collision,Decode String|Largest Rectangle in Histogram
 Binary search|Binary Search,Search Insert Position,First Bad Version,Valid Perfect Square,Arranging Coins,Peak Index in a Mountain Array,Find Smallest Letter Greater Than Target,Kth Missing Positive Number|Search a 2D Matrix,Koko Eating Bananas,Find Minimum in Rotated Sorted Array,Search in Rotated Sorted Array,Time Based Key-Value Store,Find Peak Element,Find First and Last Position of Element in Sorted Array|Median of Two Sorted Arrays
 Linked list|Reverse Linked List,Merge Two Sorted Lists,Linked List Cycle,Middle of the Linked List,Palindrome Linked List,Intersection of Two Linked Lists,Remove Linked List Elements,Convert Binary Number in a Linked List to Integer|Reorder List,Remove Nth Node From End of List,Copy List with Random Pointer,Add Two Numbers,Find the Duplicate Number,LRU Cache,Swap Nodes in Pairs|Merge k Sorted Lists,Reverse Nodes in k-Group
@@ -73,17 +81,17 @@ Intervals|Summary Ranges|Insert Interval,Merge Intervals,Non-overlapping Interva
 Bit manipulation|Single Number,Number of 1 Bits,Counting Bits,Reverse Bits,Missing Number,Power of Two,Power of Four,Binary Number with Alternating Bits,Hamming Distance|Sum of Two Integers,Reverse Integer,Single Number II,Bitwise AND of Numbers Range|
 Design & concurrency|Design HashMap,Design HashSet,Print in Order|Design Circular Queue,Design Browser History,Print FooBar Alternately,The Dining Philosophers,Snapshot Array|LFU Cache
 Sorting|Height Checker,Sort Array By Parity,Relative Sort Array,Minimum Absolute Difference,Assign Cookies,Array Partition,Third Maximum Number,Maximum Product of Three Numbers,Sort Array by Increasing Frequency,Largest Perimeter Triangle,How Many Numbers Are Smaller Than the Current Number,Maximum Product of Two Elements in an Array||
-Arrays & hashing|Intersection of Two Arrays,Isomorphic Strings,Word Pattern,Find All Numbers Disappeared in an Array|4Sum II,Range Sum Query 2D - Immutable,Continuous Subarray Sum,Majority Element II|
-Two pointers|Reverse String,Backspace String Compare|Partition List,Rotate List|
-Stack|Remove All Adjacent Duplicates In String,Binary Tree Preorder Traversal|Remove K Digits,Remove All Adjacent Duplicates in String II,132 Pattern,Sum of Subarray Minimums|
-Binary search|Guess Number Higher or Lower,Count Negative Numbers in a Sorted Matrix|Single Element in a Sorted Array,Minimize Maximum of Array,Magnetic Force Between Two Balls|
-Linked list|Delete Node in a Linked List,Remove Duplicates from Sorted List|Reverse Linked List II,Linked List Cycle II|
-Trees|Range Sum Query - Immutable,Binary Tree Postorder Traversal,Merge Two Binary Trees,Convert Sorted Array to Binary Search Tree|Binary Tree Zigzag Level Order Traversal,House Robber III,All Nodes Distance K in Binary Tree,Flatten Binary Tree to Linked List|
-Heap||Ugly Number II,Kth Smallest Element in a Sorted Matrix,Single-Threaded CPU|
-Graphs|Island Perimeter|Shortest Path in Binary Matrix,Open the Lock,Number of Enclaves,All Paths From Source to Target,Minimum Height Trees,Possible Bipartition|
-1-D dynamic programming|N-th Tribonacci Number|Delete and Earn,Number of Longest Increasing Subsequence|
-Greedy|Lemonade Change,Maximum Units on a Truck|Queue Reconstruction by Height,Two City Scheduling|
-Sliding window||Frequency of the Most Frequent Element,Subarray Product Less Than K|`;
+Arrays & hashing|Intersection of Two Arrays,Isomorphic Strings,Word Pattern,Find All Numbers Disappeared in an Array,Distribute Candies,Keyboard Row,Transpose Matrix,Monotonic Array,Shuffle the Array|4Sum II,Range Sum Query 2D - Immutable|
+Two pointers|Reverse String,Backspace String Compare,Reverse String II,Long Pressed Name,Flipping an Image||
+Stack|Remove All Adjacent Duplicates In String,Binary Tree Preorder Traversal,Number of Students Unable to Eat Lunch,Final Prices With a Special Discount in a Shop|Remove K Digits,Remove All Adjacent Duplicates in String II|
+Binary search|Guess Number Higher or Lower,Count Negative Numbers in a Sorted Matrix|Single Element in a Sorted Array|
+Linked list|Delete Node in a Linked List,Remove Duplicates from Sorted List||
+Trees|Range Sum Query - Immutable,Binary Tree Postorder Traversal,Merge Two Binary Trees,Convert Sorted Array to Binary Search Tree,Cousins in Binary Tree,Find Mode in Binary Search Tree,Minimum Absolute Difference in BST,Two Sum IV - Input is a BST|Binary Tree Zigzag Level Order Traversal|
+Heap|||
+Graphs|Island Perimeter|Shortest Path in Binary Matrix,Open the Lock,Number of Enclaves|
+1-D dynamic programming|N-th Tribonacci Number,Fibonacci Number||
+Greedy|Lemonade Change,Maximum Units on a Truck||
+Sliding window|||`;
 const QUOTES=["Small steps still climb the mountain.","A wrong answer is a clue.","Understand it first, then make it fast.","Today’s struggle is tomorrow’s warm-up.","Show up, even for ten minutes.","Draw it before you code it.","Stuck means you are at the edge of learning.","Read the constraints. They are hints.","One problem is enough for today.","Consistency beats a single heroic night.","Test the empty case. Then be proud.","You once found loops hard.","Slow and clear beats fast and lost.","Every bug teaches something.","Explain it simply and you own it.","Missed a day? Begin again today.","Write the brute force, then improve it.","Patience is an algorithm too.","Your future interview self says thanks.","Finish this one. Just this one.","Hard problems are small ones stacked together.","Review turns effort into memory.","Progress counts even when it is quiet."];
 const REST=["Rest is part of the plan.","Revisit one idea and let it settle.","Look how far this week took you."];
 const P=[],N=["Easy","Medium","Hard"];
@@ -158,8 +166,10 @@ const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),{data:{session}}=await
 if(!session){say("");
 $("#auth").innerHTML=`<section class="hero"><div class="cal" aria-hidden="true"><div class="page"><div class="rings"></div><div class="num">1<small>January 2027</small></div><blockquote>Your first page is waiting.</blockquote></div></div>
 <div><h2>One problem a day, all year.</h2><ul><li>A planned interview problem for each challenge day</li><li>Fridays off to rest or revise</li><li>Monthly quizzes and a report on your progress</li></ul>
-<button id="in">Sign in with GitHub</button><p><small>The site owner can see your name, progress and when you last saved.</small></p></div></section>`;
-$("#in").onclick=()=>sb.auth.signInWithOAuth({provider:"github",options:{redirectTo:location.origin+location.pathname}});return}
+<div class="row"><button id="in">Sign in with GitHub</button><button id="guest"><span class="stub" aria-hidden="true">?</span><span><b>Continue as guest</b><small>One-visit pass, nothing is saved</small></span></button></div><p><small>The site owner can see your name, progress and when you last saved.</small></p></div></section>`;
+$("#in").onclick=()=>sb.auth.signInWithOAuth({provider:"github",options:{redirectTo:location.origin+location.pathname}});
+$("#guest").onclick=()=>{$("#auth").innerHTML=`<div class="who"><span class="ini">G</span><div><b>Guest</b><small>Progress is not saved</small></div><button id="out">Exit guest mode</button></div>`;
+$("#out").onclick=()=>location.reload();$("#app").hidden=false;say("Guest mode: progress is not saved.");draw()};return}
 const u=session.user,name=u.user_metadata.user_name||u.email||"User";
 const pic=u.user_metadata.avatar_url;
 $("#auth").innerHTML=`<div class="who">${pic?`<img src="${esc(pic)}" alt="">`:`<span class="ini">${esc(name[0].toUpperCase())}</span>`}<div><b>${esc(name)}</b><small>Signed in with GitHub</small></div><button id="out">Sign out</button></div>`;
