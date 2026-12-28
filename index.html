@@ -14,8 +14,13 @@ button{cursor:pointer}button.on{background:var(--ink);color:var(--bg)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .list>div{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.list a{flex:1}
 small{color:var(--mut)}
-#map{display:grid;grid-template-rows:repeat(7,11px);grid-auto-flow:column;grid-auto-columns:11px;gap:3px;overflow-x:auto;padding-bottom:8px}
-#map i{background:var(--no);border-radius:2px;cursor:pointer}#map i.f{background:transparent;border:1px solid var(--line)}#map i.d{background:var(--ok)}#map i.r{background:var(--hl)}#map i.s{outline:2px solid var(--ink)}
+#map{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+#map section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}#map section>b{display:flex;justify-content:space-between}
+#map div{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+#map i{aspect-ratio:1;background:var(--no);border-radius:3px;cursor:pointer}#map i.f{background:transparent;border:1px solid var(--line)}#map i.d{background:var(--ok)}#map i.r{background:var(--hl)}#map i.s{outline:2px solid var(--ink)}
+.who{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--sun);padding:8px 12px 8px 8px;margin:10px 0 18px}
+.who img,.who .ini{width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:1.4rem;font-weight:800}
+.who div{flex:1;min-width:0;overflow-wrap:anywhere}.who b{display:block;font-size:1.2rem;line-height:1.2}
 .bar{display:grid;grid-template-columns:130px 1fr 64px;gap:8px;align-items:center;font-size:13px}.bar span{height:9px;background:var(--no);border-radius:5px;overflow:hidden}.bar b{display:block;height:100%;background:var(--ok)}
 
 body{font-family:"Bricolage Grotesque",system-ui,sans-serif}
@@ -120,7 +125,7 @@ function start(m){const ps=mix(solved(m)),topics=[...new Set(ps.map(p=>p.t))];
 const a=topics.slice(0,5).map(t=>{const c=C.find(r=>r[0]===t);return{q:`${t}: ${c[1]}`,a:c[2],o:mix(c.slice(2))}});
 const b=ps.slice(0,10-a.length).map(p=>({q:`Which topic did “${p.n}” belong to?`,a:p.t,o:mix([p.t,...mix(C.map(r=>r[0]).filter(t=>t!==p.t)).slice(0,2)])}));
 Q={m,list:mix([...a,...b]),pick:{}}}
-function quiz(){if(!Q)return"<p>Each quiz unlocks when its month ends and uses only the problems you solved.</p><div class=\"list\">"+M.map((n,i)=>{const m=String(i+1).padStart(2,"0"),open=today.slice(0,7)>"2027-"+m,c=solved(m).length,best=S["quiz-"+m];return`<div><a>${n}</a><small>${best?`Best ${best.got}/${best.of}`:""}</small>${open&&c?`<button data-q="${m}">Take quiz</button>`:`<small>${open?"Nothing solved":"Locked"}</small>`}</div>`}).join("")+"</div>";
+function quiz(){if(!Q)return"<p>Each quiz unlocks as soon as you solve every problem in its month.</p><div class=\"list\">"+M.map((n,i)=>{const m=String(i+1).padStart(2,"0"),work=D.filter(d=>d.k.slice(5,7)===m&&!d.f),left=work.filter(d=>!done(d)).length,open=!left,c=solved(m).length,best=S["quiz-"+m];return`<div><a>${n}</a><small>${best?`Best ${best.got}/${best.of}`:""}</small>${open&&c?`<button data-q="${m}">Take quiz</button>`:`<small>${left?`Locked, ${left} left`:"No quiz questions"}</small>`}</div>`}).join("")+"</div>";
 const n=Object.keys(Q.pick).length,got=Q.list.filter((x,i)=>x.o[Q.pick[i]]===x.a).length;
 return`<h2>${M[Q.m-1]} quiz</h2>`+Q.list.map((x,i)=>`<div class="box"><b>${x.q}</b><div class="row" style="margin-top:8px">${x.o.map((o,j)=>`<button data-o="${i}:${j}" class="${Q.pick[i]===j?"on":""}">${o}</button>`).join("")}</div>${i in Q.pick?`<p>${x.o[Q.pick[i]]===x.a?"Correct":"Not quite. Answer: "+x.a}</p>`:""}</div>`).join("")+(n===Q.list.length?`<h2>Score: ${got} of ${n}</h2>`:"")+'<p><button data-q="">Back to all months</button></p>'}
 function draw(){document.querySelectorAll("#tabs button").forEach(b=>b.className=b.dataset.t===tab?"on":"");let h="";
@@ -129,7 +134,7 @@ const dt=new Date(d.k+"T00:00Z"),f=o=>dt.toLocaleDateString("en",{...o,timeZone:
 h=`<div class="page"><div class="rings"></div><div class="leaf"><div class="num">${+d.k.slice(8)}<small>${f({month:"long"})}</small></div><div><b>${f({weekday:"long"})}</b><p>Day ${sel+1} of ${D.length}</p><div class="row"><button id="prev">Previous</button><button id="next">Next</button></div></div></div><blockquote>${d.f?REST[sel%REST.length]:QUOTES[sel%QUOTES.length]}</blockquote><div class="box">`;
 if(d.f)h+=`<h2>Friday: revise or rest</h2><p>Redo anything marked for review, or take the day off.</p>`+(D.filter(x=>S[x.k]&&S[x.k].s===2).slice(0,6).map(x=>`<div>${link(x.p)}</div>`).join("")||"<p>Nothing is marked for review.</p>");
 else h+=`<h2>${link(d.p)}</h2><p>${d.p.t}, ${N[d.p.d]}</p><div class="row"><button data-s="1" class="${s.s===1?"on":""}">Solved</button><button data-s="2" class="${s.s===2?"on":""}">Solved, review later</button><button data-s="0">Clear</button><label>Minutes <input id="min" type="number" min="0" style="width:80px" value="${+s.m||""}"></label></div>`;
-h+=`</div></div><h2>Your year</h2><div id="map">${'<i class="f" style="visibility:hidden"></i>'.repeat(5)}${D.map((d,i)=>`<i data-i="${i}" title="${d.k}" class="${d.f?"f":done(d)?(S[d.k].s===2?"r":"d"):""} ${i===sel?"s":""}"></i>`).join("")}</div><p>Green is solved, orange needs review, outlined squares are Fridays.</p>`}
+h+=`</div></div><h2>Your year</h2><div id="map">${M.map((n,j)=>{const m=String(j+1).padStart(2,"0"),days=D.map((d,i)=>[d,i]).filter(([d])=>d.k.slice(5,7)===m),work=days.filter(([d])=>!d.f);return`<section><b>${n}<small>${work.filter(([d])=>done(d)).length}/${work.length}</small></b><div>${"<span></span>".repeat((new Date(days[0][0].k+"T12:00").getDay()+1)%7)}${days.map(([d,i])=>`<i data-i="${i}" title="${d.k}" class="${d.f?"f":done(d)?(S[d.k].s===2?"r":"d"):""} ${i===sel?"s":""}"></i>`).join("")}</div></section>`}).join("")}</div><p>Green is solved, orange needs review, outlined squares are Fridays.</p>`}
 else if(tab==="plan"){h=`<p><select id="mo">${"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ").map((m,i)=>{const v=String(i+1).padStart(2,"0");return`<option value="${v}" ${v===month?"selected":""}>${m} 2027</option>`}).join("")}</select></p><div class="list">`+D.map((d,i)=>d.k.slice(5,7)!==month?"":`<div><button data-i="${i}">${d.k.slice(8)}</button>${d.f?"<a>Revision or rest</a>":link(d.p)+`<small>${done(d)?"✓ ":""}${N[d.p.d]}</small>`}</div>`).join("")+"</div>"}
 else{const all=D.filter(d=>!d.f),ok=all.filter(done),mins=ok.reduce((a,d)=>a+(+S[d.k].m||0),0),due=all.filter(d=>d.k<=today),hit=due.filter(done).length;
 let best=0,run=0;all.forEach(d=>{run=done(d)?run+1:0;best=Math.max(best,run)});
@@ -141,7 +146,7 @@ if(Object.keys(Q.pick).length===Q.list.length){const got=Q.list.filter((x,n)=>x.
 document.onchange=e=>{if(e.target.id==="mo"){month=e.target.value;draw()}if(e.target.id==="min"){const key=D[sel].k;if(S[key])put(key,{s:S[key].s,m:+e.target.value||0})}};
 draw();
 // Fill in these three values (see the setup steps).
-const SUPABASE_URL="https://xntbuopmuvycvvbtvlyc.supabase.co",SUPABASE_KEY="sb_publishable_um0FDo6CfPEQinF2uQnj3w_DT1N4hrQ",ADMIN_ID="YOUR-USER-ID";
+const SUPABASE_URL="https://xntbuopmuvycvvbtvlyc.supabase.co",SUPABASE_KEY="sb_publishable_um0FDo6CfPEQinF2uQnj3w_DT1N4hrQ",ADMIN_ID="9c362713-ddb1-439b-8b30-fe031d209431";
 const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 async function init(){
 if(SUPABASE_URL.includes("YOUR-")){
@@ -156,7 +161,8 @@ $("#auth").innerHTML=`<section class="hero"><div class="cal" aria-hidden="true">
 <button id="in">Sign in with GitHub</button><p><small>The site owner can see your name, progress and when you last saved.</small></p></div></section>`;
 $("#in").onclick=()=>sb.auth.signInWithOAuth({provider:"github",options:{redirectTo:location.origin+location.pathname}});return}
 const u=session.user,name=u.user_metadata.user_name||u.email||"User";
-$("#auth").innerHTML=`<div class="row"><span>${esc(name)}</span><button id="out">Sign out</button></div>`;
+const pic=u.user_metadata.avatar_url;
+$("#auth").innerHTML=`<div class="who">${pic?`<img src="${esc(pic)}" alt="">`:`<span class="ini">${esc(name[0].toUpperCase())}</span>`}<div><b>${esc(name)}</b><small>Signed in with GitHub</small></div><button id="out">Sign out</button></div>`;
 $("#out").onclick=async()=>{await sb.auth.signOut();location.reload()};
 const{data,error}=await sb.from("progress").select("days").eq("user_id",u.id).maybeSingle();
 if(error)return say("Could not load your progress. Reload the page to try again.");
